@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>getting-started.html</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Lora:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Fira+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&family=Poppins:wght@400;500;600;700&family=Doto:wght@100..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Dancing+Script:wght@400..700&display=swap">
+    <style>
+  :root { color: #111111; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #111111;
+  }
+  .preview-body {
+    min-height: 28rem;
+    background: #ffffff;
+    color: #111111;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .preview-body pre {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    background: #f9fafb;
+    overflow-x: auto;
+    font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    font-size: 0.95em;
+  }
+  .preview-body code {
+    background: #f3f4f6;
+    padding: 0.12em 0.35em;
+    border-radius: 4px;
+    font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  }
+  .preview-body pre code {
+    background: transparent;
+    padding: 0;
+  }
+  .preview-body blockquote {
+    border-left: 4px solid #e5e7eb;
+    padding: 0.5rem 1rem;
+    margin: 1.5rem 0;
+    background: transparent;
+    font-style: italic;
+  }
+  .preview-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+  }
+  .preview-body th, .preview-body td {
+    border: 1px solid #e5e7eb;
+    padding: 0.65em 0.75em;
+    text-align: left;
+  }
+  .preview-body.theme-system {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+  }
+  .preview-body.theme-system h1,
+  .preview-body.theme-system h2,
+  .preview-body.theme-system h3,
+  .preview-body.theme-system h4,
+  .preview-body.theme-system h5,
+  .preview-body.theme-system h6 {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin-top: 1.2em;
+    margin-bottom: 0.7em;
+  }
+  .preview-body.theme-system a { color: #0f5eca; text-decoration: none; }
+  .preview-body.theme-system a:hover { text-decoration: underline; }
+
+  .preview-body.theme-minimal-sans {
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #ffffff;
+    color: #111111;
+    font-size: 16.5px;
+    line-height: 1.6;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+  }
+  .preview-body.theme-minimal-sans h1,
+  .preview-body.theme-minimal-sans h2,
+  .preview-body.theme-minimal-sans h3,
+  .preview-body.theme-minimal-sans h4,
+  .preview-body.theme-minimal-sans h5,
+  .preview-body.theme-minimal-sans h6 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: 1.3em;
+    margin-bottom: 0.6em;
+  }
+  .preview-body.theme-minimal-sans a { color: #2563eb; text-decoration: none; }
+  .preview-body.theme-minimal-sans a:hover { text-decoration: underline; }
+  .preview-body.theme-minimal-sans code {
+    font-family: "Fira Code", "SFMono-Regular", Menlo, Monaco, monospace;
+    font-size: 0.95em;
+    background: #f3f4f6;
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+  }
+  .preview-body.theme-minimal-sans pre {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+  }
+
+  .preview-body.theme-classic-serif {
+    font-family: "Lora", "Times New Roman", serif;
+    background: #ffffff;
+    color: #1a1410;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 1rem 1.4rem;
+  }
+  .preview-body.theme-classic-serif h1 { font-size: 2.3rem; }
+  .preview-body.theme-classic-serif h2 { font-size: 1.9rem; }
+  .preview-body.theme-classic-serif h3 { font-size: 1.5rem; }
+  .preview-body.theme-classic-serif h4 { font-size: 1.2rem; }
+  .preview-body.theme-classic-serif h1,
+  .preview-body.theme-classic-serif h2,
+  .preview-body.theme-classic-serif h3,
+  .preview-body.theme-classic-serif h4,
+  .preview-body.theme-classic-serif h5,
+  .preview-body.theme-classic-serif h6 {
+    font-weight: 700;
+    margin-top: 1.4em;
+    margin-bottom: 0.8em;
+  }
+  .preview-body.theme-classic-serif a { color: #1f2937; text-decoration: underline; }
+
+  .preview-body.theme-editorial {
+    font-family: "Newsreader", "Times New Roman", serif;
+    background: #ffffff;
+    color: #111111;
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+  }
+  .preview-body.theme-editorial h1,
+  .preview-body.theme-editorial h2,
+  .preview-body.theme-editorial h3,
+  .preview-body.theme-editorial h4,
+  .preview-body.theme-editorial h5,
+  .preview-body.theme-editorial h6 {
+    font-family: "Newsreader", "Times New Roman", serif;
+    font-weight: 700;
+    margin-top: 1.4em;
+    margin-bottom: 0.8em;
+    letter-spacing: 0.01em;
+  }
+  .preview-body.theme-editorial h1,
+  .preview-body.theme-editorial h2 {
+    padding-bottom: 0.6em;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .preview-body.theme-editorial blockquote {
+    border-left: 4px solid #e5e7eb;
+    background: transparent;
+    font-style: italic;
+  }
+
+  .preview-body.theme-code-doc {
+    font-family: "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 15.5px;
+    line-height: 1.55;
+    width: 95%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+  }
+  .preview-body.theme-code-doc h1,
+  .preview-body.theme-code-doc h2,
+  .preview-body.theme-code-doc h3,
+  .preview-body.theme-code-doc h4,
+  .preview-body.theme-code-doc h5,
+  .preview-body.theme-code-doc h6 {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin-top: 1.2em;
+    margin-bottom: 0.7em;
+  }
+  .preview-body.theme-code-doc code {
+    font-family: "Fira Code", "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    background: #f3f4f6;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+  .preview-body.theme-code-doc pre {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+  }
+
+  .preview-body.theme-presentation {
+    font-family: "Poppins", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 1.1rem 1.5rem;
+  }
+  .preview-body.theme-presentation h1 { font-size: 2.5rem; }
+  .preview-body.theme-presentation h2 { font-size: 2rem; }
+  .preview-body.theme-presentation h3 { font-size: 1.5rem; }
+  .preview-body.theme-presentation h1,
+  .preview-body.theme-presentation h2,
+  .preview-body.theme-presentation h3,
+  .preview-body.theme-presentation h4,
+  .preview-body.theme-presentation h5,
+  .preview-body.theme-presentation h6 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: 1.5em;
+    margin-bottom: 1em;
+  }
+  .preview-body.theme-presentation ul,
+  .preview-body.theme-presentation ol { padding-left: 1.2rem; }
+  .preview-body.theme-presentation li { margin-bottom: 0.45em; line-height: 1.7; }
+
+  .preview-body.theme-technical-report {
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #ffffff;
+    color: #0b1220;
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1rem 1.4rem;
+  }
+  .preview-body.theme-technical-report h1 { font-size: 2rem; }
+  .preview-body.theme-technical-report h2 { font-size: 1.5rem; }
+  .preview-body.theme-technical-report h3 { font-size: 1.25rem; }
+  .preview-body.theme-technical-report h1,
+  .preview-body.theme-technical-report h2,
+  .preview-body.theme-technical-report h3,
+  .preview-body.theme-technical-report h4,
+  .preview-body.theme-technical-report h5,
+  .preview-body.theme-technical-report h6 {
+    font-weight: 600;
+    margin-top: 1.3em;
+    margin-bottom: 0.75em;
+  }
+  .preview-body.theme-technical-report code {
+    font-family: "IBM Plex Mono", "Fira Code", "SFMono-Regular", Consolas, monospace;
+    background: #f3f4f6;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+  .preview-body.theme-technical-report table tbody tr:nth-child(even) { background: #f8fafc; }
+
+  .preview-body.theme-electronic {
+    font-family: "Doto", sans-serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "ROND" 0;
+    background: #0a0e1a;
+    color: #00ff88;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+  }
+  .preview-body.theme-electronic h1,
+  .preview-body.theme-electronic h2,
+  .preview-body.theme-electronic h3,
+  .preview-body.theme-electronic h4,
+  .preview-body.theme-electronic h5,
+  .preview-body.theme-electronic h6 {
+    font-weight: 700;
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    letter-spacing: 0.05em;
+    margin-top: 1.4em;
+    margin-bottom: 0.8em;
+  }
+  .preview-body.theme-electronic a {
+    color: #ff00ff;
+    text-decoration: none;
+    text-shadow: 0 0 8px rgba(255, 0, 255, 0.6);
+  }
+  .preview-body.theme-electronic a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 12px rgba(255, 0, 255, 0.8);
+  }
+  .preview-body.theme-electronic code {
+    font-family: "Fira Code", "IBM Plex Mono", monospace;
+    background: rgba(0, 255, 136, 0.1);
+    color: #00ff88;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+  }
+  .preview-body.theme-electronic pre {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  }
+  .preview-body.theme-electronic pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .preview-body.theme-electronic blockquote {
+    border-left: 4px solid #00ffff;
+    background: rgba(0, 255, 255, 0.05);
+    padding: 0.5rem 1rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: #00ffff;
+  }
+  .preview-body.theme-electronic strong {
+    color: #ffff00;
+    font-weight: 700;
+  }
+  .preview-body.theme-electronic em {
+    color: #ff00ff;
+  }
+
+  .preview-body.theme-cursive {
+    font-family: "Dancing Script", cursive;
+    background: #ffffff;
+    color: #000000;
+    font-size: 22px;
+    line-height: 1.8;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+  }
+  .preview-body.theme-cursive h1,
+  .preview-body.theme-cursive h2,
+  .preview-body.theme-cursive h3,
+  .preview-body.theme-cursive h4,
+  .preview-body.theme-cursive h5,
+  .preview-body.theme-cursive h6 {
+    font-family: "Dancing Script", cursive;
+    font-weight: 400;
+    color: #4a2c1a;
+    margin-top: 1.6em;
+    margin-bottom: 0.9em;
+    letter-spacing: 0.02em;
+  }
+  .preview-body.theme-cursive h1 { font-size: 2.6rem; }
+  .preview-body.theme-cursive h2 { font-size: 2.1rem; }
+  .preview-body.theme-cursive h3 { font-size: 1.7rem; }
+  .preview-body.theme-cursive a {
+    color: #8b5a3c;
+    text-decoration: underline;
+    text-decoration-color: rgba(139, 90, 60, 0.4);
+  }
+  .preview-body.theme-cursive a:hover {
+    text-decoration-color: rgba(139, 90, 60, 0.8);
+  }
+  .preview-body.theme-cursive code {
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+    background: #f5f1ed;
+    color: #4a2c1a;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.75em;
+  }
+  .preview-body.theme-cursive pre {
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+    background: #f5f1ed;
+    border: 1px solid #d4c5b9;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    font-size: 0.65em;
+    line-height: 1.5;
+  }
+  .preview-body.theme-cursive pre code {
+    background: transparent;
+    padding: 0;
+  }
+  .preview-body.theme-cursive blockquote {
+    border-left: 3px solid #d4c5b9;
+    background: #f9f7f4;
+    padding: 0.75rem 1.25rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: #4a2c1a;
+  }
+  .preview-body.theme-cursive strong {
+    font-weight: 400;
+    color: #3d2416;
+  }
+
+  @media print {
+    .preview-body.theme-code-doc pre { white-space: pre-wrap; }
+    .preview-body.theme-technical-report table tbody tr:nth-child(even) { background: transparent; }
+  }
+</style>
+  </head>
+  <body>
+    <div class="preview-body theme-system">
+<h1><strong>Lesson 01 — Project Setup &amp; Custom User Model</strong></h1>
+<p>Beginner to Professional</p>
+<p>Django RBAC Project</p>
+<p>Today we'll build the foundation of our Role &amp; Permission Based Login System.</p>
+<p><strong>Project name:</strong> <code>project01</code></p>
+<p><strong>Application name:</strong> <code>account</code></p>
+<p><strong>Today's objective:</strong> Create a custom User model using Django's <code>AbstractUser</code>, configure the project correctly, and prepare the database for authentication.</p>
+<h2><strong>1. Understand what we're building</strong></h2>
+<p>Before writing code, understand these three concepts:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>User</td>
+<td>Stores account information</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>Represents a role</td>
+</tr>
+<tr>
+<td>Permission</td>
+<td>Controls what a user can do</td>
+</tr>
+</tbody></table>
+<p>Our relationship will eventually look like this:</p>
+<p><strong>User Model</strong></p>
+<p>Username, email, password, status</p>
+<p><strong>Group Model</strong></p>
+<p>Admin, HR Manager, Manager, Employee</p>
+<p><strong>Permission Model</strong></p>
+<p>Add, view, change, delete</p>
+<h2><strong>2. Create the Django project</strong></h2>
+<p>Open your terminal.</p>
+<pre><code class="language-bash">mkdir project01
+cd project01
+
+python -m venv venv
+</code></pre>
+<p>Activate the virtual environment.</p>
+<p><strong>Windows:</strong></p>
+<pre><code class="language-bash">venv\Scripts\activate
+</code></pre>
+<p>Install Django:</p>
+<pre><code class="language-bash">python -m pip install Django
+</code></pre>
+<p>Check the installed version:</p>
+<pre><code class="language-bash">python -m django --version
+</code></pre>
+<p>Create the project:</p>
+<pre><code class="language-bash">django-admin startproject project01 .
+</code></pre>
+<p>Create the account application:</p>
+<pre><code class="language-bash">python manage.py startapp account
+</code></pre>
+<p>Your structure should now look like this:</p>
+<pre><code class="language-plaintext">project01/
+│
+├── account/
+│   ├── migrations/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── tests.py
+│   └── views.py
+│
+├── project01/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── venv/
+└── manage.py
+</code></pre>
+<h2><strong>3. Configure </strong><code>settings.py</code></h2>
+<p>Open:</p>
+<pre><code class="language-plaintext">project01/settings.py
+</code></pre>
+<p>Find <code>INSTALLED_APPS</code> and add <code>account</code>:</p>
+<pre><code class="language-python">INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+
+    # Local applications
+    'account',
+]
+</code></pre>
+<p>Now, at the bottom of <code>settings.py</code>, add:</p>
+<pre><code class="language-python"># Custom User Model
+AUTH_USER_MODEL = 'account.User'
+</code></pre>
+<p><strong>Why is this important?</strong></p>
+<p>Django normally uses its built-in User model:</p>
+<pre><code class="language-python">django.contrib.auth.models.User
+</code></pre>
+<p>We're telling Django to use our own model instead:</p>
+<pre><code class="language-python">account.User
+</code></pre>
+<p>This configuration must happen before the first database migration. </p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://docs.djangoproject.com&amp;sz=32">image</a></p>
+<p>Django+1</p>
+<h2><strong>4. Create Custom User Model</strong></h2>
+<p>Open:</p>
+<pre><code class="language-plaintext">account/models.py
+</code></pre>
+<p>Write this code:</p>
+<pre><code class="language-python">
+from django.contrib.auth.models import AbstractUser
+from django.db import models
+
+
+class User(AbstractUser):
+    """
+    Custom User Model.
+
+    Inherits Django's built-in authentication
+    functionality through AbstractUser.
+    """
+
+    phone_number = models.CharField(
+        max_length=20,
+        blank=True,
+        null=True
+    )
+
+    def __str__(self):
+        return self.username
+</code></pre>
+<h3><strong>Understand the code</strong></h3>
+<p><strong>1. AbstractUser</strong></p>
+<pre><code class="language-python">from django.contrib.auth.models import AbstractUser
+</code></pre>
+<p>Django provides <code>AbstractUser</code> with existing authentication functionality.</p>
+<p>It already includes:</p>
+<ul>
+<li>Username</li>
+<li>First name</li>
+<li>Last name</li>
+<li>Email</li>
+<li>Password</li>
+<li>Is active</li>
+<li>Is staff</li>
+<li>Is superuser</li>
+<li>Groups</li>
+<li>User permissions</li>
+<li>Last login</li>
+</ul>
+<p>We don't need to recreate these fields.</p>
+<p><strong>2. Custom User class</strong></p>
+<pre><code class="language-python">class User(AbstractUser):
+</code></pre>
+<p>We're extending Django's existing user functionality.</p>
+<p><strong>3. Phone number</strong></p>
+<pre><code class="language-python">phone_number = models.CharField(
+    max_length=20,
+    blank=True,
+    null=True
+)
+</code></pre>
+<p>This is our additional field.</p>
+<p><strong>4. String representation</strong></p>
+<pre><code class="language-python">def __str__(self):
+    return self.username
+</code></pre>
+<p>This controls how a User object is displayed in Django Admin and other places.</p>
+<p>For example:</p>
+<pre><code class="language-plaintext">bilal
+ali
+ahmad
+</code></pre>
+<h2><strong>5. Register Custom User in Admin</strong></h2>
+<p>Open:</p>
+<pre><code class="language-plaintext">account/admin.py
+</code></pre>
+<p>Add:</p>
+<pre><code class="language-python">
+from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+
+from .models import User
+
+
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+
+    fieldsets = UserAdmin.fieldsets + (
+        (
+            'Additional Information',
+            {
+                'fields': ('phone_number',)
+            }
+        ),
+    )
+
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        (
+            'Additional Information',
+            {
+                'fields': ('phone_number',)
+            }
+        ),
+    )
+</code></pre>
+<p>This allows Django Admin to manage our custom user while retaining the built-in UserAdmin functionality.</p>
+<h2><strong>6. Create database migrations</strong></h2>
+<p>Now save all files.</p>
+<p>Run these commands one by one:</p>
+<p><strong>Step 1 — Check project configuration</strong></p>
+<pre><code class="language-bash">python manage.py check
+</code></pre>
+<p>Expected result:</p>
+<pre><code class="language-plaintext">System check identified no issues (0 silenced).
+</code></pre>
+<p><strong>Step 2 — Create migration</strong></p>
+<pre><code class="language-bash">python manage.py makemigrations account
+</code></pre>
+<p>Expected result:</p>
+<pre><code class="language-plaintext">Migrations for 'account':
+  account/migrations/0001_initial.py
+    + Create model User
+</code></pre>
+<p><strong>Step 3 — Apply migrations</strong></p>
+<pre><code class="language-bash">python manage.py migrate
+</code></pre>
+<p>Django will create the necessary database tables, including authentication, permissions, groups and our custom User table.</p>
+<h2><strong>7. Create administrator account</strong></h2>
+<p>Run:</p>
+<pre><code class="language-bash">python manage.py createsuperuser
+</code></pre>
+<p>Enter your details:</p>
+<pre><code class="language-plaintext">Username: bilal
+Email address: bilal@example.com
+Password:
+Password (again):
+</code></pre>
+<p>Run the server:</p>
+<pre><code class="language-bash">python manage.py runserver
+</code></pre>
+<p>Open:</p>
+<p><a href="http://127.0.0.1:8000/admin/?utm_source=chatgpt.com">Django Admin</a></p>
+<p>Login using your superuser credentials.</p>
+<p><a href="https://images.openai.com/static-rsc-4/-fCY7w_jmIEK5wLMzVVZA0V2ku_DQktNrZKVm20AuMc50ZPwtpz6YysvB7QnBNbyWoafJCiL0116EN_XkYCeN-swTCuctiMa90tNFcWe9r_l-hjC-iY2N_glIrTF07SBvFotdqwhFWwmisLBtbkP7OSqnr4kYftDYbnD0S8WVUQ?purpose=inline">Django Admin - Create User</a></p>
+<p><a href="https://www.tutorialspoint.com/django/django_admin_create_user.htm?utm_source=chatgpt.com">tutorialspoint.com</a></p>
+<h2><strong>8. Lesson 01 — Final checklist</strong></h2>
+<p><strong>Your progress</strong></p>
+<h1><strong>0/10</strong></h1>
+<p>Created project01 Django project</p>
+<p>Created account application</p>
+<p>Registered account in INSTALLED_APPS</p>
+<p>Configured AUTH_USER_MODEL</p>
+<p>Created custom User using AbstractUser</p>
+<p>Added phone_number field</p>
+<p>Registered User in Django Admin</p>
+<p>Created and applied migrations</p>
+<p>Created superuser</p>
+<p>Successfully opened Django Admin</p>
+<h2><strong>9. Test your understanding</strong></h2>
+<p>Answer these questions before Lesson 02:</p>
+<p><strong>Lesson 01 Quiz</strong></p>
+<p>4 MCQs</p>
+<p><strong>1. Why are we using AbstractUser?</strong></p>
+<p>To create HTML pages</p>
+<p>To extend Django's built-in authentication functionality</p>
+<p>To create database connections</p>
+<p>Correct</p>
+<p>AbstractUser provides existing user fields, password handling and authentication-related relationships.</p>
+<p><strong>2. What does AUTH_USER_MODEL do?</strong></p>
+<p>Selects the database</p>
+<p>Defines the custom user model Django should use</p>
+<p>Creates user passwords</p>
+<p>Correct</p>
+<p>It tells Django which model represents users throughout the project.</p>
+<p><strong>3. Where do we define our custom User model?</strong></p>
+<p>account/models.py</p>
+<p>project01/urls.py</p>
+<p>account/views.py</p>
+<p>Correct</p>
+<p>Django model classes are defined in models.py.</p>
+<p><strong>4. What is the purpose of Groups?</strong></p>
+<p>Store HTML templates</p>
+<p>Represent collections of users and permissions</p>
+<p>Store passwords</p>
+<p>Correct</p>
+<p>Groups are useful for implementing roles and assigning shared permissions.</p>
+<p>Submit answers</p>
+<h2><strong>Score: 4/4</strong></h2>
+<p><strong>Next lesson:</strong> User Registration — we'll build registration forms with validation, password hashing, and proper user creation.</p>
+<p>Reference: <a href="https://docs.djangoproject.com/en/6.1/topics/auth/customizing/?utm_source=chatgpt.com">Django 6.1 Authentication Documentation</a>. Latest official patch confirmed: Django 6.1.4. </p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://www.djangoproject.com&amp;sz=32">image</a></p>
+<p>Django+1</p>
+<p><strong>Your task:</strong> Complete Lesson 01 and tell me whether your Django Admin login works or share the error you encounter.</p>
+
+    </div>
+  </body>
+</html>
